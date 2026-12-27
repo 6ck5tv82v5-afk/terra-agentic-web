@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "terra",
+  "front_man": "terra_guide",
+  "available": false,
+  "reason": "Static site: public MCP facade not provided."
+}

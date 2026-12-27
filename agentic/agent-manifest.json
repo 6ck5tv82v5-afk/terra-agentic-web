@@ -1,0 +1,68 @@
+{
+  "brand": "TERRA | Soil Conservation Lab",
+  "networks": [
+    {
+      "name": "terra",
+      "front_man": "terra_guide",
+      "hocon": "./terra.network.json",
+      "description": "County-scale conservation scenario screening for Washington State",
+      "sample_queries": [
+        "Compare no-till and the baseline in Whitman County.",
+        "Compare cover crop and contour scenarios in Yakima County."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "list_regions",
+      "compare_erosion"
+    ],
+    "bridge": "./bridge/action-bridge.html"
+  },
+  "theme": {
+    "primary": "#19744e"
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "terra",
+    "front_man": "terra_guide",
+    "available": false,
+    "reason": "Static site: public MCP facade not provided."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "terra",
+        "front_man": "terra_guide",
+        "aliases": [
+          "terra",
+          "terra_guide"
+        ],
+        "url": "terra"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  }
+}
